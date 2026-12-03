@@ -1,0 +1,3 @@
+export async function onRequestGet({request}) {
+ try { const u=new URL(new URL(request.url).searchParams.get('url')); if(!['x.com','www.x.com','twitter.com','www.twitter.com','mobile.twitter.com'].includes(u.hostname)) throw Error('Geçerli X bağlantısı girin.'); const m=u.pathname.match(/\/status\/(\d+)/); if(!m) throw Error('Tweet bağlantısı gerekli.'); const r=await fetch('https://api.fxtwitter.com/status/'+m[1]); const j=await r.json(); const t=j.tweet; if(!t) throw Error('Tweet bulunamadı.'); const v=t.media?.videos?.[0]; if(!v?.url) throw Error('Bu tweette video bulunamadı.'); return Response.json({name:t.author.name,handle:t.author.screen_name,text:t.text,avatar:t.author.avatar_url,video:v.url}); }catch(e){return Response.json({error:e.message},{status:400});}
+}

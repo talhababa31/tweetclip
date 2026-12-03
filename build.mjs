@@ -1,0 +1,1 @@
+import {cp,mkdir} from 'node:fs/promises';await mkdir('public/vendor',{recursive:true});await cp('node_modules/@ffmpeg/ffmpeg/dist/esm','public/vendor/ffmpeg',{recursive:true});await cp('node_modules/@ffmpeg/core/dist/esm','public/vendor/core',{recursive:true});
